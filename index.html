@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomie des fuites de données (VCDB)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- D3.js v7 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Anatomie des fuites de données (2010–2026)</h1>
+    <p class="subtitle">
+      Exploration interactive de la base VERIS Community Database (VCDB) — focus mondial &amp; France.
+    </p>
+  </header>
+
+  <!-- Contrôles globaux -->
+  <section class="controls">
+    <div class="control-group">
+      <label for="country-filter">Périmètre :</label>
+      <select id="country-filter">
+        <option value="ALL">Monde (10 835 incidents)</option>
+        <option value="FR">France uniquement (FR)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="metric-filter">Métrique :</label>
+      <select id="metric-filter">
+        <option value="count">Nombre d'incidents</option>
+        <option value="records">Comptes exposés (incidents renseignés)</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Conteneur de ton graphique -->
+  <main class="charts-grid">
+    <section class="chart-card">
+      <h2>Évolution annuelle par vecteur d'attaque</h2>
+      <div id="timeline-chart"></div>
+      <div id="timeline-legend" class="legend"></div>
+      <p class="chart-note">
+        ⚠️ Biais connus : sur-représentation américaine (~72 %) dans VCDB et irrégularités de saisie communautaire (notamment en 2022 et 2024).
+      </p>
+    </section>
+
+    <!-- Emplacement réservé pour ton binôme (chart_breakdown.js) -->
+    <!-- <section class="chart-card">...</section> -->
+  </main>
+
+  <!-- Tooltip partagé -->
+  <div id="tooltip" class="tooltip hidden"></div>
+
+  <script src="js/chart_timeline.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
