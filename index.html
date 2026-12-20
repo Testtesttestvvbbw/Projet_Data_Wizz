@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse des Fuites de Données — Cybersécurité</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Observatoire des Fuites de Données</h1>
+    <p class="subtitle">Exploration interactive des incidents de cybersécurité (volume exposé, secteurs et vecteurs d'attaque)</p>
+  </header>
+
+  <main class="container">
+    <!-- Barre de filtres globaux -->
+    <section class="filters-bar" aria-label="Filtres globaux">
+      <div class="filter-group">
+        <label for="filter-year">Année</label>
+        <select id="filter-year">
+          <option value="all">Toutes les années</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-country">Zone géographique</label>
+        <select id="filter-country">
+          <option value="all">Monde entier</option>
+          <option value="FR">France uniquement</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-sector">Secteur d'activité</label>
+        <select id="filter-sector">
+          <option value="all">Tous les secteurs</option>
+        </select>
+      </div>
+
+      <button id="btn-reset" class="btn-reset" type="button">Réinitialiser</button>
+    </section>
+
+    <!-- Grille des deux visualisations -->
+    <section class="charts-grid">
+      <!-- Graphique Binôme A -->
+      <article class="chart-card">
+        <div class="chart-header">
+          <h2>Chronologie des fuites majeures</h2>
+          <p class="chart-unit">Taille des bulles : volume de données exposées (en nombre d'enregistrements)</p>
+        </div>
+        <div id="chart-timeline" class="chart-container"></div>
+        <div id="legend-timeline" class="chart-legend"></div>
+      </article>
+
+      <!-- Graphique Binôme B -->
+      <article class="chart-card">
+        <div class="chart-header">
+          <h2>Répartition par secteur et vecteur d'attaque</h2>
+          <p class="chart-unit">Unité : nombre d'incidents recensés</p>
+        </div>
+        <div id="chart-breakdown" class="chart-container"></div>
+        <div id="legend-breakdown" class="chart-legend"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Projet Data Visualization (D3.js) — ESILV | Données : VCDB</p>
+  </footer>
+
+  <!-- Infobulle partagée pour les deux graphiques -->
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+  <!-- Décommenter la ligne ci-dessous une fois chart_timeline.js fusionné sur main -->
+  <!-- <script src="js/chart_timeline.js"></script> -->
+  <script src="js/chart_breakdown.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
