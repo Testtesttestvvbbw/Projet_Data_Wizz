@@ -6,6 +6,7 @@ d3.json("data/breaches_clean.json")
     allData = data;
     populateFilters(allData);
     BreakdownChart.init();
+    TimelineChart.init();
     applyFilters();
   })
   .catch(err => console.error("Erreur chargement JSON :", err));
@@ -42,5 +43,5 @@ function applyFilters() {
   });
 
   BreakdownChart.update(filtered);
-  // En Phase 2 finale, on ajoutera ici : TimelineChart.update(filtered);
+  TimelineChart.update(filtered);
 }

@@ -46,8 +46,8 @@
       <!-- Graphique Binôme A -->
       <article class="chart-card">
         <div class="chart-header">
-          <h2>Chronologie des fuites majeures</h2>
-          <p class="chart-unit">Taille des bulles : volume de données exposées (en nombre d'enregistrements)</p>
+          <h2>Evolution annuelle par vecteur d'attaque</h2>
+          <p class="chart-unit">Unité : nombre d'incidents recensés par année</p>
         </div>
         <div id="chart-timeline" class="chart-container"></div>
         <div id="legend-timeline" class="chart-legend"></div>
@@ -72,6 +72,7 @@
   <!-- Infobulle partagée pour les deux graphiques -->
   <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
 
+  <script src="js/chart_timeline.js"></script>
   <script src="js/chart_breakdown.js"></script>
   <script src="js/main.js"></script>
 
