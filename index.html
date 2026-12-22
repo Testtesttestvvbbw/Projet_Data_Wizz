@@ -1,59 +1,79 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anatomie des fuites de données (VCDB)</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <!-- D3.js v7 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse des Fuites de Données — Cybersécurité</title>
+  <link rel="stylesheet" href="css/style.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Anatomie des fuites de données (2010–2026)</h1>
-    <p class="subtitle">
-      Exploration interactive de la base VERIS Community Database (VCDB) — focus mondial &amp; France.
-    </p>
+  <header class="site-header">
+    <h1>Observatoire des Fuites de Données</h1>
+    <p class="subtitle">Exploration interactive des incidents de cybersécurité (volume exposé, secteurs et vecteurs d'attaque)</p>
   </header>
 
-  <!-- Contrôles globaux -->
-  <section class="controls">
-    <div class="control-group">
-      <label for="country-filter">Périmètre :</label>
-      <select id="country-filter">
-        <option value="ALL">Monde (10 835 incidents)</option>
-        <option value="FR">France uniquement (FR)</option>
-      </select>
-    </div>
+  <main class="container">
+    <!-- Barre de filtres globaux (reliée en Phase 2 via js/main.js) -->
+    <section class="filters-bar" aria-label="Filtres globaux">
+      <div class="filter-group">
+        <label for="filter-year">Année</label>
+        <select id="filter-year">
+          <option value="all">Toutes les années</option>
+        </select>
+      </div>
 
-    <div class="control-group">
-      <label for="metric-filter">Métrique :</label>
-      <select id="metric-filter">
-        <option value="count">Nombre d'incidents</option>
-        <option value="records">Comptes exposés (incidents renseignés)</option>
-      </select>
-    </div>
-  </section>
+      <div class="filter-group">
+        <label for="filter-country">Zone géographique</label>
+        <select id="filter-country">
+          <option value="all">Monde entier</option>
+          <option value="FR">France uniquement</option>
+        </select>
+      </div>
 
-  <!-- Conteneur de ton graphique -->
-  <main class="charts-grid">
-    <section class="chart-card">
-      <h2>Évolution annuelle par vecteur d'attaque</h2>
-      <div id="timeline-chart"></div>
-      <div id="timeline-legend" class="legend"></div>
-      <p class="chart-note">
-        ⚠️ Biais connus : sur-représentation américaine (~72 %) dans VCDB et irrégularités de saisie communautaire (notamment en 2022 et 2024).
-      </p>
+      <div class="filter-group">
+        <label for="filter-sector">Secteur d'activité</label>
+        <select id="filter-sector">
+          <option value="all">Tous les secteurs</option>
+        </select>
+      </div>
+
+      <button id="btn-reset" class="btn-reset" type="button">Réinitialiser</button>
     </section>
 
-    <!-- Emplacement réservé pour ton binôme (chart_breakdown.js) -->
-    <!-- <section class="chart-card">...</section> -->
+    <!-- Grille des deux visualisations -->
+    <section class="charts-grid">
+      <!-- Graphique Binôme A -->
+      <article class="chart-card">
+        <div class="chart-header">
+          <h2>Chronologie des fuites majeures</h2>
+          <p class="chart-unit">Taille des bulles : volume de données exposées (en nombre d'enregistrements)</p>
+        </div>
+        <div id="chart-timeline" class="chart-container"></div>
+        <div id="legend-timeline" class="chart-legend"></div>
+      </article>
+
+      <!-- Graphique Binôme B -->
+      <article class="chart-card">
+        <div class="chart-header">
+          <h2>Répartition par secteur et vecteur d'attaque</h2>
+          <p class="chart-unit">Unité : nombre d'incidents recensés</p>
+        </div>
+        <div id="chart-breakdown" class="chart-container"></div>
+        <div id="legend-breakdown" class="chart-legend"></div>
+      </article>
+    </section>
   </main>
 
-  <!-- Tooltip partagé -->
-  <div id="tooltip" class="tooltip hidden"></div>
+  <footer class="site-footer">
+    <p>Projet Data Visualization (D3.js) — ESILV | Données : VCDB / Kaggle</p>
+  </footer>
 
-  <script src="js/chart_timeline.js"></script>
+  <!-- Infobulle partagée pour les deux graphiques -->
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+  <script src="js/chart_breakdown.js"></script>
   <script src="js/main.js"></script>
+
 </body>
 </html>
