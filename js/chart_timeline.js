@@ -1,22 +1,18 @@
 (function () {
-  const VECTORS = [
-    "Hacking",
-    "Ransomware",
-    "Malware / Ransomware",
-    "Ingénierie sociale / Phishing",
-    "Erreur humaine",
-    "Abus interne",
-    "Physique",
-    "Inconnu",
-  ];
-
-  const colorScale = d3
-    .scaleOrdinal()
-    .domain(VECTORS)
-    .range([
-      "#38bdf8", "#ef4444", "#f97316", "#eab308",
-      "#22c55e", "#a855f7", "#ec4899", "#64748b",
-    ]);
+  // Même palette que BreakdownChart pour que les couleurs correspondent
+  const vectorColors = {
+    "Hacking": "#38bdf8",
+    "Erreur humaine": "#f59e0b",
+    "Abus interne": "#f43f5e",
+    "Physique": "#a855f7",
+    "Ransomware": "#ef4444",
+    "Malware / Ransomware": "#ec4899",
+    "Ingénierie sociale / Phishing": "#10b981",
+    "Environnemental": "#14b8a6",
+    "Inconnu": "#64748b"
+  };
+  const VECTORS = Object.keys(vectorColors);
+  const colorScale = d3.scaleOrdinal().domain(VECTORS).range(Object.values(vectorColors));
 
   const formatRecords = (val) => {
     if (val >= 1e9) return (val / 1e9).toFixed(2) + " Md";
@@ -120,10 +116,25 @@
         .attr("y", (d) => y(d.y1))
         .attr("height", (d) => Math.max(0, y(d.y0) - y(d.y1)));
 
-      VECTORS.filter((v) => aggregated.some((row) => row[v] > 0)).forEach((vector) => {
-        const item = legendContainer.append("div").attr("class", "legend-item");
-        item.append("span").attr("class", "legend-color").style("background-color", colorScale(vector));
-        item.append("span").text(vector);
+        VECTORS.filter((v) => aggregated.some((row) => row[v] > 0)).forEach((vector) => {
+          const item = legendContainer
+            .append("div")
+            .attr("class", "legend-item")
+            .style("display", "inline-flex")
+            .style("align-items", "center")
+            .style("gap", "6px")
+            .style("font-size", "0.82rem")
+            .style("color", "#f1f5f9");
+  
+          item
+            .append("span")
+            .style("display", "inline-block")
+            .style("width", "10px")
+            .style("height", "10px")
+            .style("border-radius", "2px")
+            .style("background-color", colorScale(vector));
+  
+          item.append("span").text(vector);
       });
     },
   };

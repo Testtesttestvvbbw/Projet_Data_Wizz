@@ -35,13 +35,19 @@ function applyFilters() {
   const country = d3.select("#filter-country").property("value");
   const sector = d3.select("#filter-sector").property("value");
 
-  const filtered = allData.filter(d => {
+  // Graphique de gauche (Timeline) : filtré uniquement par zone géographique
+  const timelineData = allData.filter(d => {
+    return country === "all" || d.country === country;
+  });
+
+  // Graphique de droite (Breakdown) : filtré par année, zone et secteur
+  const breakdownData = allData.filter(d => {
     const matchYear = year === "all" || String(d.year) === year;
     const matchCountry = country === "all" || d.country === country;
     const matchSector = sector === "all" || d.sector === sector;
     return matchYear && matchCountry && matchSector;
   });
 
-  BreakdownChart.update(filtered);
-  TimelineChart.update(filtered);
+  TimelineChart.update(timelineData);
+  BreakdownChart.update(breakdownData);
 }
