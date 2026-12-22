@@ -5,9 +5,10 @@ d3.json("data/breaches_clean.json")
   .then(data => {
     allData = data;
     populateFilters(allData);
-    BreakdownChart.init();
     TimelineChart.init();
-    applyFilters();
+    BreakdownChart.init();
+    updateTimeline();
+    updateBreakdown();
   })
   .catch(err => console.error("Erreur chargement JSON :", err));
 
@@ -21,26 +22,38 @@ function populateFilters(data) {
   const sectorSelect = d3.select("#filter-sector");
   sectors.forEach(s => sectorSelect.append("option").attr("value", s).text(s));
 
-  d3.selectAll("#filter-year, #filter-country, #filter-sector").on("change", applyFilters);
+  // Filtre global (Zone géographique) -> met à jour les DEUX graphiques
+  d3.select("#filter-country").on("change", () => {
+    updateTimeline();
+    updateBreakdown();
+  });
+
+  // Filtres locaux du graphique de droite -> ne met à jour QUE BreakdownChart
+  d3.selectAll("#filter-year, #filter-sector").on("change", () => {
+    updateBreakdown();
+  });
+
+  // Bouton Réinitialiser -> remet tout à zéro et met à jour les deux
   d3.select("#btn-reset").on("click", () => {
     d3.select("#filter-year").property("value", "all");
     d3.select("#filter-country").property("value", "all");
     d3.select("#filter-sector").property("value", "all");
-    applyFilters();
+    updateTimeline();
+    updateBreakdown();
   });
 }
 
-function applyFilters() {
+function updateTimeline() {
+  const country = d3.select("#filter-country").property("value");
+  const timelineData = allData.filter(d => country === "all" || d.country === country);
+  TimelineChart.update(timelineData);
+}
+
+function updateBreakdown() {
   const year = d3.select("#filter-year").property("value");
   const country = d3.select("#filter-country").property("value");
   const sector = d3.select("#filter-sector").property("value");
 
-  // Gauche : uniquement la zone géographique
-  const timelineData = allData.filter(d =>
-    country === "all" || d.country === country
-  );
-
-  // Droite : zone + année + secteur
   const breakdownData = allData.filter(d => {
     const matchYear = year === "all" || String(d.year) === year;
     const matchCountry = country === "all" || d.country === country;
@@ -48,6 +61,5 @@ function applyFilters() {
     return matchYear && matchCountry && matchSector;
   });
 
-  TimelineChart.update(timelineData);
   BreakdownChart.update(breakdownData);
 }
