@@ -38,6 +38,25 @@
         </div>
         <div id="chart-timeline" class="chart-container"></div>
         <div id="legend-timeline" class="chart-legend"></div>
+
+        <!-- Filtres locaux propres au graphique de gauche -->
+        <div class="chart-local-filters">
+          <div class="filter-group">
+            <label for="filter-timeline-period">Période</label>
+            <select id="filter-timeline-period">
+              <option value="all">Toutes les années (2010–2026)</option>
+              <option value="2010-2019">2010–2019</option>
+              <option value="2020-2026">2020–2026</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-timeline-sector">Secteur d'activité</label>
+            <select id="filter-timeline-sector">
+              <option value="all">Tous les secteurs</option>
+            </select>
+          </div>
+        </div>
       </article>
 
       <!-- Graphique Binôme B -->
