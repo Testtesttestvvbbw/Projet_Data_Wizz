@@ -190,6 +190,15 @@ body {
   border-top: 1px solid var(--border-color);
 }
 
+.chart-local-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #334155;
+}
+
 /* Responsive mobile */
 @media (max-width: 600px) {
   .charts-grid {

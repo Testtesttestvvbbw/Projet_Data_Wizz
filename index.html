@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Analyse des Fuites de Données — Cybersécurité</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
@@ -14,27 +15,13 @@
   </header>
 
   <main class="container">
-    <!-- Barre de filtres globaux (reliée en Phase 2 via js/main.js) -->
-    <section class="filters-bar" aria-label="Filtres globaux">
+    <!-- Barre de filtre global : commun aux deux graphiques -->
+    <section class="filters-bar" aria-label="Filtre global">
       <div class="filter-group">
-        <label for="filter-year">Année</label>
-        <select id="filter-year">
-          <option value="all">Toutes les années</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="filter-country">Zone géographique</label>
+        <label for="filter-country">Zone géographique (les 2 graphiques)</label>
         <select id="filter-country">
           <option value="all">Monde entier</option>
           <option value="FR">France uniquement</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="filter-sector">Secteur d'activité</label>
-        <select id="filter-sector">
-          <option value="all">Tous les secteurs</option>
         </select>
       </div>
 
@@ -46,11 +33,30 @@
       <!-- Graphique Binôme A -->
       <article class="chart-card">
         <div class="chart-header">
-          <h2>Chronologie des fuites majeures</h2>
-          <p class="chart-unit">Taille des bulles : volume de données exposées (en nombre d'enregistrements)</p>
+          <h2>Évolution annuelle par vecteur d'attaque</h2>
+          <p class="chart-unit">Unité : nombre d'incidents recensés par année</p>
         </div>
         <div id="chart-timeline" class="chart-container"></div>
         <div id="legend-timeline" class="chart-legend"></div>
+
+        <!-- Filtres locaux propres au graphique de gauche -->
+        <div class="chart-local-filters">
+          <div class="filter-group">
+            <label for="filter-timeline-period">Période</label>
+            <select id="filter-timeline-period">
+              <option value="all">Toutes les années (2010–2026)</option>
+              <option value="2010-2019">2010–2019</option>
+              <option value="2020-2026">2020–2026</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-timeline-sector">Secteur d'activité</label>
+            <select id="filter-timeline-sector">
+              <option value="all">Tous les secteurs</option>
+            </select>
+          </div>
+        </div>
       </article>
 
       <!-- Graphique Binôme B -->
@@ -61,6 +67,23 @@
         </div>
         <div id="chart-breakdown" class="chart-container"></div>
         <div id="legend-breakdown" class="chart-legend"></div>
+
+        <!-- Filtres locaux propres à ce graphique -->
+        <div class="chart-local-filters">
+          <div class="filter-group">
+            <label for="filter-year">Année</label>
+            <select id="filter-year">
+              <option value="all">Toutes les années</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-sector">Secteur d'activité</label>
+            <select id="filter-sector">
+              <option value="all">Tous les secteurs</option>
+            </select>
+          </div>
+        </div>
       </article>
     </section>
   </main>
@@ -72,6 +95,7 @@
   <!-- Infobulle partagée pour les deux graphiques -->
   <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
 
+  <script src="js/chart_timeline.js"></script>
   <script src="js/chart_breakdown.js"></script>
   <script src="js/main.js"></script>
 
